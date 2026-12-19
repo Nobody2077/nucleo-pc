@@ -1,0 +1,11 @@
+# Privado
+NOTAS_PRIVADAS.md
+
+# Se regeneran con los scripts de blender/
+*.blend
+*.blend1
+blender/pruebas/
+blender/render/
+
+# Bocetos de la ronda de estilos (capturas pesadas)
+.impeccable/mocks/
