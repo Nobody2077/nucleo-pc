@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NÚCLEO · PCs armadas a medida</title>
+  <meta name="description" content="Mira cómo se abre la torre pieza por pieza y pide tu PC armada a medida. Marca inventada, demo de portafolio.">
+  <meta name="theme-color" content="#1b1c1f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%2324262a' stroke='%2345484e'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffb547'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/barlowc-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+  <!-- Si hay JS, la clase "js" activa el escenario fijo; sin JS la página se lee como una lista normal. -->
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="saltar" href="#cotizar">Saltar a cotizar</a>
+
+  <header class="cabecera">
+    <a class="marca" href="#inicio" aria-label="NÚCLEO, inicio">NÚCLEO</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#piezas">Piezas</a></li>
+        <li><a href="#como">Cómo armamos</a></li>
+      </ul>
+      <a class="boton boton--chico" href="#cotizar"><span class="led" aria-hidden="true"></span>Cotizar</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <!-- RECORRIDO: una pista alta; dentro, un escenario "sticky" que se queda quieto mientras el scroll
+         elige qué fotograma de la torre se dibuja en el canvas. -->
+    <section class="recorrido" id="piezas" aria-label="La torre, pieza por pieza">
+      <div class="escena">
+        <div class="columna-texto">
+          <article class="panel" data-panel="0">
+            <p class="etq">PCs armadas a medida · La Paz</p>
+            <h1>Tu PC,<br>pieza por<br>pieza.</h1>
+            <p class="cuerpo">Baja y mira cómo se abre la torre. Eliges cada componente y te la entregamos armada y probada.</p>
+            <div class="acciones">
+              <a class="boton" href="#cotizar"><span class="led" aria-hidden="true"></span>Pedir cotización</a>
+              <span class="pista mono" aria-hidden="true">BAJA PARA ABRIRLA ↓</span>
+            </div>
+          </article>
+
+          <article class="panel" data-panel="1">
+            <p class="num mono"><b>01</b> / 08</p>
+            <h2>Gabinete</h2>
+            <p class="cuerpo">La caja que protege todo. Lleva vidrio templado a un lado para ver el interior y deja espacio para que el aire circule.</p>
+            <p class="eliges"><span class="mono">TÚ ELIGES</span> Mediano · Compacto · Con o sin vidrio</p>
+          </article>
+
+          <article class="panel" data-panel="2">
+            <p class="num mono"><b>02</b> / 08</p>
+            <h2>Ventiladores</h2>
+            <p class="cuerpo">Meten aire fresco por delante y sacan el caliente por detrás. Una PC fresca dura más y hace menos ruido.</p>
+            <p class="eliges"><span class="mono">TÚ ELIGES</span> 2, 3 o 4 ventiladores · Modo silencioso</p>
+          </article>
+
+          <article class="panel" data-panel="3">
+            <p class="num mono"><b>03</b> / 08</p>
+            <h2>Tarjeta gráfica</h2>
+            <p class="cuerpo">La pieza que dibuja cada imagen en tu pantalla. Es la que más pesa en juegos, edición de video y modelado 3D.</p>
+            <p class="eliges"><span class="mono">TÚ ELIGES</span> 8 GB · 12 GB · 16 GB de memoria de video</p>
+          </article>
+
+          <article class="panel" data-panel="4">
+            <p class="num mono"><b>04</b> / 08</p>
+            <h2>Memoria RAM</h2>
+            <p class="cuerpo">La mesa de trabajo de la PC. Cuanta más tengas, más programas abiertos a la vez sin que se trabe.</p>
+            <p class="eliges"><span class="mono">TÚ ELIGES</span> 16 GB · 32 GB · 64 GB</p>
+          </article>
+
+          <article class="panel" data-panel="5">
+            <p class="num mono"><b>05</b> / 08</p>
+            <h2>Procesador</h2>
+            <p class="cuerpo">El que hace las cuentas. Encima lleva un disipador de cobre con ventilador que lo mantiene frío aunque lo exijas.</p>
+            <p class="eliges"><span class="mono">TÚ ELIGES</span> 6 · 8 · 12 núcleos</p>
+          </article>
+
+          <article class="panel" data-panel="6">
+            <p class="num mono"><b>06</b> / 08</p>
+            <h2>Almacenamiento M.2</h2>
+            <p class="cuerpo">Un disco del tamaño de un chicle donde vive todo: sistema, programas y archivos. La PC enciende en segundos.</p>
+            <p class="eliges"><span class="mono">TÚ ELIGES</span> 1 TB · 2 TB · 4 TB</p>
+          </article>
+
+          <article class="panel" data-panel="7">
+            <p class="num mono"><b>07</b> / 08</p>
+            <h2>Fuente de poder</h2>
+            <p class="cuerpo">Convierte la corriente del enchufe en la energía justa que pide cada pieza. Una buena fuente cuida todo lo demás.</p>
+            <p class="eliges"><span class="mono">TÚ ELIGES</span> 650 W · 750 W · 850 W</p>
+          </article>
+
+          <article class="panel" data-panel="8">
+            <p class="num mono"><b>08</b> / 08</p>
+            <h2>Placa madre</h2>
+            <p class="cuerpo">Donde se conecta todo. Decide qué piezas aceptas hoy y cuáles podrás agregar más adelante.</p>
+            <p class="eliges"><span class="mono">TÚ ELIGES</span> ATX · Micro-ATX · Wi-Fi integrado</p>
+          </article>
+
+          <article class="panel" data-panel="9">
+            <p class="etq">Ya la viste por dentro</p>
+            <h2 class="h2-grande">Ahora armamos<br>la tuya.</h2>
+            <p class="cuerpo">Cuéntanos para qué la vas a usar y con cuánto cuentas. Te mandamos una lista pieza por pieza, con el porqué de cada una.</p>
+            <div class="acciones">
+              <a class="boton" href="#cotizar"><span class="led" aria-hidden="true"></span>Pedir cotización</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="escenario">
+          <div class="placa" aria-hidden="true">
+            <span class="tornillo t1"></span><span class="tornillo t2"></span><span class="tornillo t3"></span><span class="tornillo t4"></span>
+          </div>
+          <canvas class="lienzo" role="img" aria-label="Torre de PC que se desarma: el vidrio, los ventiladores, la tarjeta gráfica, la RAM, el procesador, el disco M.2, la fuente y la placa madre salen uno por uno."></canvas>
+          <img class="poster" src="frames/desktop/f_150.webp" alt="Torre de PC con todas sus piezas separadas." width="1200" height="1200">
+          <svg class="cota" aria-hidden="true">
+            <line class="cota-linea" x1="0" y1="0" x2="0" y2="0"/>
+            <circle class="cota-punto" r="4" cx="0" cy="0"/>
+          </svg>
+          <span class="cota-etq mono" aria-hidden="true"></span>
+          <p class="lectura mono" aria-hidden="true">PIEZA <b class="l-pieza">00</b> / 08 · SECUENCIA <span class="l-frame">001</span> / 150</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="como" id="como" aria-labelledby="como-titulo">
+      <div class="contenedor">
+        <p class="etq">Cómo armamos</p>
+        <h2 id="como-titulo">Tres pasos, sin letra chica.</h2>
+        <ol class="modulos">
+          <li>
+            <span class="mono modulo-num">01</span>
+            <h3>Nos cuentas</h3>
+            <p>Para qué la quieres: jugar, editar video, estudiar o trabajar. Y cuánto quieres gastar.</p>
+          </li>
+          <li>
+            <span class="mono modulo-num">02</span>
+            <h3>Te proponemos</h3>
+            <p>Una lista con cada pieza y por qué la elegimos. Si algo no te convence, lo cambiamos.</p>
+          </li>
+          <li>
+            <span class="mono modulo-num">03</span>
+            <h3>La armamos y probamos</h3>
+            <p>Ordenamos los cables, instalamos el sistema y la ponemos a prueba antes de entregártela.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cotizar" id="cotizar" aria-labelledby="cotizar-titulo">
+      <div class="contenedor">
+        <div class="placa-cta">
+          <span class="tornillo t1" aria-hidden="true"></span><span class="tornillo t2" aria-hidden="true"></span>
+          <span class="tornillo t3" aria-hidden="true"></span><span class="tornillo t4" aria-hidden="true"></span>
+          <p class="etq">Cotización sin compromiso</p>
+          <h2 id="cotizar-titulo">¿Para qué la quieres?</h2>
+          <p class="cuerpo">Escríbenos por WhatsApp con el uso y tu presupuesto. Respondemos con una propuesta pieza por pieza.</p>
+          <a class="boton boton--grande" href="https://wa.me/59168179879?text=Hola%2C%20quiero%20cotizar%20una%20PC%20armada%20a%20medida%20(N%C3%9ACLEO)." target="_blank" rel="noopener">
+            <span class="led" aria-hidden="true"></span>Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <span class="marca">NÚCLEO</span>
+      <span class="mono">Marca inventada · demo de portafolio</span>
+    </div>
+  </footer>
+
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

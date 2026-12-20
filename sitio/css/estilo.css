@@ -1,0 +1,290 @@
+/* ============================================================
+   NÚCLEO · estilo "Placa anodizada"
+   Grafito cepillado, texto grabado, tornillos y UN solo acento:
+   el ámbar, reservado para lo que está activo (LED, pieza actual).
+   ============================================================ */
+
+/* Primera regla: el fondo, para que nunca haya un destello blanco al cargar. */
+html, body { background: #1b1c1f; }
+
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url(../fonts/barlowc-500.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url(../fonts/barlowc-600.woff2) format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url(../fonts/barlow-400.woff2) format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url(../fonts/barlow-500.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url(../fonts/jbmono-400.woff2) format("woff2"); }
+
+:root {
+  --fondo: #1b1c1f;
+  --placa-a: #26282c;
+  --placa-b: #1d1e21;
+  --linea: #2e3035;
+  --borde: #44474d;
+  --tinta: #eceef1;
+  --texto: #aeb2b9;
+  --tenue: #8a8f97;          /* 5:1 sobre el fondo: pasa AA en texto chico */
+  --ambar: #ffb547;
+
+  --display: "Barlow Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
+  --ui: "Barlow", "Bahnschrift", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+
+  /* Curvas de Emil: ease-out fuerte para lo que entra, ease-in-out para lo que se mueve en pantalla. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --margen: clamp(20px, 4.4vw, 64px);
+  --cab: 76px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--texto);
+  font: 400 17px/1.55 var(--ui);
+  -webkit-font-smoothing: antialiased;
+  /* Textura de aluminio cepillado: líneas verticales finísimas sobre un degradado. */
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #212327, var(--fondo) 40%);
+  background-attachment: fixed;
+}
+img, canvas, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; }
+.etq { font: 500 12px/1 var(--ui); letter-spacing: .3em; text-transform: uppercase; color: var(--tenue); }
+
+/* Texto "grabado" en el metal: sombra oscura abajo, brillo leve arriba. */
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--tinta);
+  text-shadow: 0 2px 0 #000, 0 -1px 0 rgba(255,255,255,.07);
+  text-wrap: balance;
+}
+h1 { font-size: clamp(56px, 7.2vw, 104px); line-height: .9; letter-spacing: .01em; margin: 22px 0 26px; }
+h2 { font-size: clamp(40px, 4.6vw, 68px); line-height: .95; letter-spacing: .01em; }
+h3 { font-size: 26px; line-height: 1.05; letter-spacing: .02em; }
+.h2-grande { font-size: clamp(48px, 6vw, 88px); line-height: .92; margin: 20px 0 24px; }
+.cuerpo { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; max-width: 34ch; }
+
+.saltar { position: absolute; left: -9999px; }
+.saltar:focus { left: 16px; top: 16px; z-index: 50; background: var(--placa-a); color: var(--tinta); padding: 10px 14px; border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--ambar); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Botón físico con LED ---------- */
+.boton {
+  display: inline-flex; align-items: center; gap: 14px;
+  min-height: 48px; padding: 14px 24px;
+  border-radius: 10px; border: 1px solid var(--borde);
+  background: linear-gradient(#36393e, #25272b);
+  color: var(--tinta); text-decoration: none;
+  font: 500 14px/1 var(--ui); letter-spacing: .2em; text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 6px 18px rgba(0,0,0,.5);
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease;
+}
+.boton:active { transform: scale(0.97); }          /* Emil: el botón "se hunde" al presionarlo */
+@media (hover: hover) and (pointer: fine) {          /* hover solo con mouse, no en pantallas táctiles */
+  .boton:hover { border-color: #5a5e65; background: linear-gradient(#3c3f44, #2a2c30); }
+  .boton:hover .led { box-shadow: 0 0 14px 3px rgba(255,181,71,.8); }
+}
+.boton--chico { min-height: 40px; padding: 10px 16px; font-size: 12px; gap: 10px; }
+.boton--grande { min-height: 56px; padding: 18px 28px; font-size: 15px; }
+.led {
+  width: 9px; height: 9px; border-radius: 50%; flex: none;
+  background: var(--ambar);
+  box-shadow: 0 0 10px 2px rgba(255,181,71,.65);
+  transition: box-shadow 200ms ease;
+}
+
+/* ---------- Tornillos de la placa ---------- */
+.tornillo {
+  position: absolute; width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5a5e65, #26282c);
+  box-shadow: inset 0 0 0 1px #111;
+}
+.tornillo::after { content: ""; position: absolute; left: 2px; right: 2px; top: 5px; height: 2px; background: #151619; transform: rotate(35deg); }
+.t1 { left: 14px; top: 14px; } .t2 { right: 14px; top: 14px; }
+.t3 { left: 14px; bottom: 14px; } .t4 { right: 14px; bottom: 14px; }
+.t2::after { transform: rotate(-20deg); } .t3::after { transform: rotate(70deg); } .t4::after { transform: rotate(10deg); }
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: fixed; inset: 0 0 auto; z-index: 20; height: var(--cab);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--margen);
+  background: linear-gradient(#1b1c1f 30%, rgba(27,28,31,0));
+}
+.marca {
+  font: 600 18px/1 var(--display); letter-spacing: .42em; color: var(--tinta); text-decoration: none;
+  text-shadow: 0 1px 0 #000, 0 -1px 0 rgba(255,255,255,.08);
+}
+.cabecera nav { display: flex; align-items: center; gap: 40px; }
+.cabecera ul { display: flex; gap: 36px; }
+.cabecera ul a {
+  font: 500 12px/1 var(--ui); letter-spacing: .28em; text-transform: uppercase;
+  color: var(--tenue); text-decoration: none; padding: 12px 0;
+  transition: color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) { .cabecera ul a:hover { color: var(--tinta); } }
+
+/* ============================================================
+   RECORRIDO (la torre que se desarma)
+   ============================================================ */
+.recorrido { position: relative; }
+.escena { position: relative; }
+.poster { display: none; }
+
+/* Sin JS: todo se lee en orden y se ve la torre desarmada como imagen fija. */
+html:not(.js) .escena { padding: calc(var(--cab) + 24px) var(--margen) 64px; display: grid; gap: 48px; }
+html:not(.js) .panel { padding: 24px 0; border-bottom: 1px solid var(--linea); }
+html:not(.js) .poster { display: block; }
+html:not(.js) .lienzo, html:not(.js) .cota, html:not(.js) .cota-etq, html:not(.js) .lectura, html:not(.js) .placa { display: none; }
+
+/* Con JS: escenario fijo (sticky) mientras la pista larga se recorre. */
+.js .recorrido { height: 800vh; }           /* main.js la ajusta según el número de tramos */
+.js .escena {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: grid; grid-template-columns: minmax(340px, 5fr) 7fr; align-items: center;
+  gap: clamp(24px, 3vw, 56px);
+  padding: calc(var(--cab) + 8px) var(--margen) 40px;
+  overflow: hidden;
+}
+.js .columna-texto { display: grid; align-items: center; height: 100%; }
+.js .panel {
+  grid-area: 1 / 1;
+  opacity: 0; transform: translateY(10px);
+  visibility: hidden;
+  /* Salida rápida (160ms) y entrada algo más lenta: asimetría de Emil. */
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0s 160ms;
+}
+.js .panel.activo {
+  opacity: 1; transform: none; visibility: visible;
+  transition: opacity 320ms var(--ease-out) 60ms, transform 420ms var(--ease-out) 60ms, visibility 0s;
+}
+/* Escalonado corto (40-50ms) de los hijos al entrar: se lee de arriba a abajo. */
+.js .panel > * { opacity: 0; transform: translateY(6px); transition: opacity 160ms ease, transform 160ms ease; }
+.js .panel.activo > * { opacity: 1; transform: none; transition: opacity 320ms var(--ease-out), transform 420ms var(--ease-out); }
+.js .panel.activo > :nth-child(2) { transition-delay: 40ms; }
+.js .panel.activo > :nth-child(3) { transition-delay: 85ms; }
+.js .panel.activo > :nth-child(4) { transition-delay: 125ms; }
+
+.num { color: var(--tenue); margin-bottom: 18px; }
+.num b, .lectura b { color: var(--ambar); font-weight: 400; }
+.panel h2 { margin-bottom: 22px; }
+.eliges {
+  margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--linea);
+  font-size: 15px; color: var(--tinta); max-width: 36ch;
+}
+.eliges .mono { display: block; color: var(--tenue); font-size: 11px; margin-bottom: 8px; letter-spacing: .2em; }
+.acciones { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 28px; margin-top: 36px; }
+.pista { color: var(--tenue); }
+
+/* Escenario: la placa con tornillos y, encima, el canvas con la torre. */
+.escenario {
+  position: relative; justify-self: center;
+  width: min(100%, calc(100svh - var(--cab) - 48px));
+  aspect-ratio: 1;
+}
+.placa {
+  position: absolute; inset: 0; border-radius: 16px;
+  border: 1px solid #33363b;
+  background: radial-gradient(70% 60% at 50% 45%, rgba(255,255,255,.035), transparent 70%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), inset 0 -1px 0 rgba(0,0,0,.6);
+}
+.lienzo { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Cota ámbar: un punto sobre la pieza activa y una línea hasta su nombre. */
+.cota { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cota-linea {
+  stroke: var(--ambar); stroke-width: 1; stroke-dasharray: var(--largo, 200); stroke-dashoffset: var(--largo, 200);
+  transition: stroke-dashoffset 160ms ease;
+}
+.cota-punto { fill: var(--ambar); opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.6); transition: opacity 160ms ease, transform 160ms ease; filter: drop-shadow(0 0 6px rgba(255,181,71,.8)); }
+.cota-etq {
+  position: absolute; left: 0; top: 0; white-space: nowrap;
+  color: var(--ambar); text-transform: uppercase; letter-spacing: .14em;
+  opacity: 0; transition: opacity 160ms ease;
+}
+.escenario.con-cota .cota-linea { stroke-dashoffset: 0; transition: stroke-dashoffset 380ms var(--ease-out) 80ms; }
+.escenario.con-cota .cota-punto { opacity: 1; transform: none; transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out); }
+.escenario.con-cota .cota-etq { opacity: 1; transition: opacity 260ms var(--ease-out) 260ms; }
+
+.lectura { position: absolute; left: 36px; bottom: 18px; color: var(--tenue); font-variant-numeric: tabular-nums; }
+
+/* ============================================================
+   CÓMO ARMAMOS · rejilla estricta de módulos
+   ============================================================ */
+.contenedor { max-width: 1240px; margin: 0 auto; padding: 0 var(--margen); }
+.como { padding: clamp(96px, 14vh, 160px) 0 clamp(72px, 10vh, 120px); }
+.como h2 { margin: 20px 0 56px; max-width: 14ch; }
+.modulos { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.modulos li { padding: 32px 32px 40px; border-left: 1px solid var(--linea); }
+.modulos li:first-child { border-left: 0; padding-left: 0; }
+.modulo-num { display: block; color: var(--tenue); margin-bottom: 36px; }
+.modulos h3 { margin-bottom: 12px; }
+.modulos p { max-width: 30ch; }
+
+/* ============================================================
+   COTIZAR · la placa con el botón
+   ============================================================ */
+.cotizar { padding: 0 0 clamp(80px, 12vh, 140px); }
+.placa-cta {
+  position: relative; border-radius: 16px; border: 1px solid #33363b;
+  padding: clamp(48px, 7vw, 96px) clamp(28px, 6vw, 88px);
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, var(--placa-a), var(--placa-b));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 -1px 0 rgba(0,0,0,.6), 0 30px 60px -30px rgba(0,0,0,.7);
+}
+.placa-cta h2 { margin: 20px 0 22px; font-size: clamp(44px, 5.6vw, 80px); }
+.placa-cta .cuerpo { margin-bottom: 40px; max-width: 40ch; }
+
+.pie { border-top: 1px solid var(--linea); padding: 28px 0 36px; }
+.pie-fila { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pie .mono { color: var(--tenue); }
+
+/* ============================================================
+   CELULAR / VERTICAL: torre arriba, texto abajo
+   ============================================================ */
+@media (max-width: 899px), (orientation: portrait) {
+  :root { --cab: 64px; }
+  .cabecera ul { display: none; }
+  .js .escena {
+    grid-template-columns: 1fr; grid-template-rows: auto 1fr;
+    align-items: start; gap: 18px;
+    padding: var(--cab) var(--margen) 20px;
+  }
+  /* En vertical la torre va ARRIBA: primero se ve el movimiento, luego se lee. */
+  .escenario { order: -1; width: min(100%, 47svh); }
+  .boton { letter-spacing: .14em; white-space: nowrap; }
+  .js .columna-texto { align-items: start; }
+  h1 { font-size: clamp(44px, 12vw, 64px); margin: 14px 0 14px; }
+  h2 { font-size: clamp(34px, 9.5vw, 48px); }
+  .h2-grande { font-size: clamp(38px, 10.5vw, 56px); margin: 12px 0 14px; }
+  .panel h2 { margin-bottom: 12px; }
+  .num { margin-bottom: 10px; }
+  .cuerpo { font-size: 16px; max-width: 40ch; }
+  .eliges { margin-top: 16px; padding-top: 12px; font-size: 14px; }
+  .acciones { margin-top: 22px; }
+  .pista { display: none; }
+  .lectura { left: 28px; bottom: 9px; font-size: 10px; }
+  .cota-etq { font-size: 10px; letter-spacing: .1em; }
+  .t1 { left: 10px; top: 10px; } .t2 { right: 10px; top: 10px; } .t3 { left: 10px; bottom: 10px; } .t4 { right: 10px; bottom: 10px; }
+  .modulos { grid-template-columns: 1fr; }
+  .modulos li, .modulos li:first-child { border-left: 0; padding: 28px 0 32px; border-top: 1px solid var(--linea); }
+  .modulos li:first-child { border-top: 0; }
+  .modulo-num { margin-bottom: 16px; }
+}
+@media (max-width: 899px) and (orientation: landscape) {
+  .js .escena { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; align-items: center; }
+  .escenario { width: min(100%, calc(100svh - var(--cab) - 24px)); }
+}
+
+/* Movimiento reducido: sin desplazamientos, solo fundidos de opacidad (Emil: "menos, no cero"). */
+@media (prefers-reduced-motion: reduce) {
+  .js .panel, .js .panel.activo, .js .panel > *, .js .panel.activo > * { transform: none !important; }
+  .cota-linea, .escenario.con-cota .cota-linea { transition: none; }
+}
