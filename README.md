@@ -3,6 +3,8 @@
 Landing page de una marca inventada que arma PCs a pedido. Una torre de PC **modelada y renderizada en Blender** se
 desarma pieza por pieza mientras haces scroll, y cada componente se explica en palabras simples.
 
+**Verla en vivo:** https://nobody2077.github.io/nucleo-pc/
+
 ![La tarjeta gráfica sale de la torre y una cota ámbar la señala](docs/capturas/pc_3gpu.jpg)
 
 > Marca inventada · demo de portafolio. No hay logos, precios ni testimonios reales.
