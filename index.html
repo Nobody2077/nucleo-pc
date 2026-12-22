@@ -6,6 +6,14 @@
   <title>NÚCLEO · PCs armadas a medida</title>
   <meta name="description" content="Mira cómo se abre la torre pieza por pieza y pide tu PC armada a medida. Marca inventada, demo de portafolio.">
   <meta name="theme-color" content="#1b1c1f">
+  <!-- Vista previa al compartir por WhatsApp o redes (la imagen necesita URL completa). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NÚCLEO · Tu PC, pieza por pieza">
+  <meta property="og:description" content="Baja y mira cómo se abre la torre. Demo de portafolio.">
+  <meta property="og:image" content="https://nobody2077.github.io/nucleo-pc/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%2324262a' stroke='%2345484e'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffb547'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/barlowc-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,9 +42,8 @@
       <div class="escena">
         <div class="columna-texto">
           <article class="panel" data-panel="0">
-            <p class="etq">PCs armadas a medida · La Paz</p>
-            <h1>Tu PC,<br>pieza por<br>pieza.</h1>
-            <p class="cuerpo">Baja y mira cómo se abre la torre. Eliges cada componente y te la entregamos armada y probada.</p>
+            <h1>Tu PC,<br>pieza por <br class="solo-pc">pieza.</h1>
+            <p class="cuerpo">Baja y mira cómo se abre la torre. Eliges cada componente y te la entregamos en La Paz, armada y probada.</p>
             <div class="acciones">
               <a class="boton" href="#cotizar"><span class="led" aria-hidden="true"></span>Pedir cotización</a>
               <span class="pista mono" aria-hidden="true">BAJA PARA ABRIRLA ↓</span>
@@ -100,7 +107,6 @@
           </article>
 
           <article class="panel" data-panel="9">
-            <p class="etq">Ya la viste por dentro</p>
             <h2 class="h2-grande">Ahora armamos<br>la tuya.</h2>
             <p class="cuerpo">Cuéntanos para qué la vas a usar y con cuánto cuentas. Te mandamos una lista pieza por pieza, con el porqué de cada una.</p>
             <div class="acciones">
@@ -114,7 +120,8 @@
             <span class="tornillo t1"></span><span class="tornillo t2"></span><span class="tornillo t3"></span><span class="tornillo t4"></span>
           </div>
           <canvas class="lienzo" role="img" aria-label="Torre de PC que se desarma: el vidrio, los ventiladores, la tarjeta gráfica, la RAM, el procesador, el disco M.2, la fuente y la placa madre salen uno por uno."></canvas>
-          <img class="poster" src="frames/desktop/f_150.webp" alt="Torre de PC con todas sus piezas separadas." width="1200" height="1200">
+          <!-- Dentro de noscript: así solo se descarga cuando no hay JS. -->
+          <noscript><img class="poster" src="frames/desktop/f_150.webp" alt="Torre de PC con todas sus piezas separadas." width="1200" height="1200"></noscript>
           <svg class="cota" aria-hidden="true">
             <line class="cota-linea" x1="0" y1="0" x2="0" y2="0"/>
             <circle class="cota-punto" r="4" cx="0" cy="0"/>
@@ -127,7 +134,6 @@
 
     <section class="como" id="como" aria-labelledby="como-titulo">
       <div class="contenedor">
-        <p class="etq">Cómo armamos</p>
         <h2 id="como-titulo">Tres pasos, sin letra chica.</h2>
         <ol class="modulos">
           <li>
@@ -154,7 +160,6 @@
         <div class="placa-cta">
           <span class="tornillo t1" aria-hidden="true"></span><span class="tornillo t2" aria-hidden="true"></span>
           <span class="tornillo t3" aria-hidden="true"></span><span class="tornillo t4" aria-hidden="true"></span>
-          <p class="etq">Cotización sin compromiso</p>
           <h2 id="cotizar-titulo">¿Para qué la quieres?</h2>
           <p class="cuerpo">Escríbenos por WhatsApp con el uso y tu presupuesto. Respondemos con una propuesta pieza por pieza.</p>
           <a class="boton boton--grande" href="https://wa.me/59168179879?text=Hola%2C%20quiero%20cotizar%20una%20PC%20armada%20a%20medida%20(N%C3%9ACLEO)." target="_blank" rel="noopener">

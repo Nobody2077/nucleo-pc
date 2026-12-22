@@ -72,7 +72,7 @@
       const img = new Image();
       img.decoding = 'async';
       img.onload = () => { imgs[f] = img; cargados++; ok(); pedirDibujo(); actualizarLectura(); };
-      img.onerror = () => ok();
+      img.onerror = () => { cargados++; ok(); actualizarLectura(); };   // si uno falla, se usa el vecino y la lectura no se queda en CARGANDO
       img.src = `frames/${carpeta}/f_${String(f).padStart(3, '0')}.webp`;
     });
   }
@@ -167,7 +167,7 @@
     if (a.lado === 'izq') bx = m;
     if (a.lado === 'der') bx = W - m;
     if (a.lado === 'arriba') by = Math.max(m + 18, H * 0.07);
-    if (a.lado === 'abajo') by = H * 0.83;   // por encima de la lectura del escenario
+    if (a.lado === 'abajo') by = H * (W < 420 ? 0.76 : 0.83);   // por encima de la lectura del escenario
     linea.setAttribute('x1', ax); linea.setAttribute('y1', ay);
     linea.setAttribute('x2', bx); linea.setAttribute('y2', by);
     // La línea se "dibuja" desde la pieza hacia el texto: dasharray = largo, offset de largo → 0.
@@ -192,7 +192,7 @@
       txt = `CARGANDO <b>${String(cargados).padStart(3, '0')}</b> / 150`;
     } else {
       const pieza = activo >= 1 && activo <= 8 ? activo : (activo > 8 ? 8 : 0);
-      txt = `PIEZA <b>${String(pieza).padStart(2, '0')}</b> / 08 · SECUENCIA ${String(fotograma).padStart(3, '0')} / 150`;
+      txt = `PIEZA <b>${String(pieza).padStart(2, '0')}</b> / 08<span class="l-sec"> · SECUENCIA ${String(fotograma).padStart(3, '0')} / 150</span>`;
     }
     if (txt !== ultimaLectura) { lectura.innerHTML = txt; ultimaLectura = txt; }
   }
@@ -227,8 +227,14 @@
     aplicar(0);
   }
 
+  // En el celular, la barra del navegador aparece y desaparece al bajar y eso cambia SOLO el alto.
+  // Si volviéramos a medir la pista ahí, la torre saltaría de una pieza a otra.
+  const tactil = window.matchMedia('(pointer: coarse)').matches;
+  let anchoPrevio = window.innerWidth;
   let espera;
   addEventListener('resize', () => {
+    if (tactil && window.innerWidth === anchoPrevio) return;
+    anchoPrevio = window.innerWidth;
     clearTimeout(espera);
     espera = setTimeout(() => {
       medirPista();
