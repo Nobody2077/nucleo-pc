@@ -55,7 +55,8 @@
   // ---------- 2. Carga de fotogramas ----------
   // En celular se bajan los de 720 px (3,3 MB en total); en escritorio los de 1200 px.
   const carpeta = (escenario.clientWidth * Math.min(window.devicePixelRatio || 1, 2)) > 820 ? 'desktop' : 'movil';
-  const imgs = new Array(TOTAL + 1);   // índice 1..150
+  const blobs = new Array(TOTAL + 1);  // los 150 WebP comprimidos (pesan poco)
+  const mapas = new Map();             // fotograma → imagen YA descomprimida, lista para dibujar
   let cargados = 0;
 
   // Orden de carga "progresivo": primero 1 de cada 16, luego 1 de cada 8, 4, 2 y 1.
@@ -67,14 +68,55 @@
   }
   if (!vistos.has(TOTAL)) orden.splice(1, 0, TOTAL);
 
-  function cargar(f) {
-    return new Promise((ok) => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.onload = () => { imgs[f] = img; cargados++; ok(); pedirDibujo(); actualizarLectura(); };
-      img.onerror = () => { cargados++; ok(); actualizarLectura(); };   // si uno falla, se usa el vecino y la lectura no se queda en CARGANDO
-      img.src = `frames/${carpeta}/f_${String(f).padStart(3, '0')}.webp`;
-    });
+  async function cargar(f) {
+    try {
+      const r = await fetch(`frames/${carpeta}/f_${String(f).padStart(3, '0')}.webp`);
+      if (r.ok) blobs[f] = await r.blob();
+    } catch { /* si uno falla, se dibuja el vecino */ }
+    cargados++;
+    actualizarLectura();
+    preparar();
+  }
+
+  // Descomprimir un WebP tarda ~18 ms en un celular modesto: más que un cuadro a 60 fps (16 ms).
+  // Por eso se hace ANTES y fuera del hilo principal (createImageBitmap), no al momento de dibujar.
+  // Tener los 150 abiertos gastaría más de 300 MB, así que solo se guardan:
+  //   - una "ventana" alrededor del fotograma actual, y
+  //   - 1 de cada 10 fijo, para que un scroll muy rápido siempre tenga algo cerca que mostrar.
+  const VENTANA = 14, BASE = 10, A_LA_VEZ = 4;
+  const enCurso = new Set();
+  const esBase = (f) => f === 1 || f % BASE === 0;
+  const hace_falta = (f) => esBase(f) || Math.abs(f - fotograma) <= VENTANA;
+
+  async function descomprimir(blob) {
+    if (window.createImageBitmap) return createImageBitmap(blob);
+    const img = new Image();                       // navegadores viejos
+    img.src = URL.createObjectURL(blob);
+    try { await img.decode(); } finally { URL.revokeObjectURL(img.src); }
+    return img;
+  }
+
+  function siguiente() {
+    const listo = (f) => f < 1 || f > TOTAL || !blobs[f] || mapas.has(f) || enCurso.has(f);
+    for (let d = 0; d <= VENTANA; d++) {           // primero lo más cercano a lo que se ve
+      if (!listo(fotograma + d)) return fotograma + d;
+      if (!listo(fotograma - d)) return fotograma - d;
+    }
+    for (let f = 1; f <= TOTAL; f++) if (esBase(f) && !listo(f)) return f;
+    return 0;
+  }
+
+  function preparar() {
+    for (const [f, m] of mapas) if (!hace_falta(f)) { m.close?.(); mapas.delete(f); }   // liberar memoria
+    let f;
+    while (enCurso.size < A_LA_VEZ && (f = siguiente())) {
+      const n = f;
+      enCurso.add(n);
+      descomprimir(blobs[n])
+        .then((m) => { mapas.set(n, m); pedirDibujo(); })
+        .catch(() => { blobs[n] = null; })
+        .finally(() => { enCurso.delete(n); preparar(); });
+    }
   }
   // 6 descargas a la vez: el navegador no se ahoga y la primera imagen llega rápido.
   (async () => {
@@ -86,10 +128,10 @@
   // Si el fotograma pedido todavía no llegó, se usa el más cercano que sí esté.
   function cercano(f) {
     for (let d = 0; d < TOTAL; d++) {
-      if (imgs[f - d]) return imgs[f - d];
-      if (imgs[f + d]) return imgs[f + d];
+      if (mapas.has(f - d)) return f - d;
+      if (mapas.has(f + d)) return f + d;
     }
-    return null;
+    return 0;
   }
 
   // ---------- 3. Canvas nítido ----------
@@ -107,13 +149,11 @@
     pendiente = true;
     requestAnimationFrame(() => {
       pendiente = false;
-      const img = cercano(fotograma);
-      if (!img) return;
-      const clave = img === imgs[fotograma] ? fotograma : -fotograma;   // redibuja cuando llegue el real
-      if (clave === dibujado) return;
+      const f = cercano(fotograma);
+      if (!f || f === dibujado) return;
       ctx.clearRect(0, 0, lienzo.width, lienzo.height);
-      ctx.drawImage(img, 0, 0, lienzo.width, lienzo.height);
-      dibujado = clave;
+      ctx.drawImage(mapas.get(f), 0, 0, lienzo.width, lienzo.height);
+      dibujado = f;
     });
   }
 
@@ -137,7 +177,7 @@
     const u = Math.min(progreso * TRAMOS, TRAMOS - 0.0001);
     uActual = u;
     const f = Math.max(1, Math.min(TOTAL, Math.round(fotogramaDe(u))));
-    if (f !== fotograma) { fotograma = f; pedirDibujo(); }
+    if (f !== fotograma) { fotograma = f; preparar(); pedirDibujo(); }
 
     // Panel activo: cambia por estado (no por scrub), así el texto entra con su ease-out completo.
     const p = Math.min(9, Math.floor(u));

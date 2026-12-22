@@ -42,11 +42,15 @@ body {
   color: var(--texto);
   font: 400 17px/1.55 var(--ui);
   -webkit-font-smoothing: antialiased;
-  /* Textura de aluminio cepillado: líneas verticales finísimas sobre un degradado. */
+  background: none;
+}
+/* Textura de aluminio cepillado: líneas verticales finísimas sobre un degradado.
+   Va en una capa fija propia: con background-attachment: fixed se repintaba entera en cada scroll. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
     repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px),
     linear-gradient(180deg, #212327, var(--fondo) 40%);
-  background-attachment: fixed;
 }
 img, canvas, svg { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -114,7 +118,7 @@ h3 { font-size: 26px; line-height: 1.05; letter-spacing: .02em; }
   position: fixed; inset: 0 0 auto; z-index: 20; height: var(--cab);
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 var(--margen);
-  background: linear-gradient(#1b1c1f 30%, rgba(27,28,31,0));
+  background: linear-gradient(#1b1c1f 78%, rgba(27,28,31,0));
 }
 .cabecera .marca { padding: 14px 0; }   /* zona táctil de 46 px sin cambiar el dibujo */
 .marca {
